@@ -25,8 +25,11 @@ app_license = "mit"
 # ------------------
 
 # include js, css files in header of desk.html
-# app_include_css = "/assets/overtime_app/css/overtime_app.css"
-# app_include_js = "/assets/overtime_app/js/overtime_app.js"
+# This ensures your custom CSS for the POS-responsive look is loaded
+app_include_css = "/assets/overtime_app/css/overtime_app.css"
+
+# This ensures your JS logic (like the Approve button) is loaded
+app_include_js = "/assets/overtime_app/js/overtime_app.js"
 
 # include js, css files in header of web template
 # web_include_css = "/assets/overtime_app/css/overtime_app.css"
@@ -83,7 +86,7 @@ app_license = "mit"
 # ------------
 
 # before_install = "overtime_app.install.before_install"
-# after_install = "overtime_app.install.after_install"
+after_install = "overtime_app.setup.after_install"
 
 # Uninstallation
 # ------------
@@ -247,3 +250,13 @@ app_license = "mit"
 # List of apps whose translatable strings should be excluded from this app's translations.
 # ignore_translatable_strings_from = []
 
+doc_events = {
+    "Attendance": {
+        "on_submit": "overtime_app.overtime_management.doctype.overtime_application.overtime_application.generate_ot_claim"
+    }
+}
+
+fixtures = [
+    {"dt": "Custom Field", "filters": [["dt", "in", ("Attendance")]]},
+    "Overtime Application" # This ensures the DocType itself is bundled
+]
