@@ -26,7 +26,7 @@ class OvertimeApplication(Document):
         
         daily_rate = flt(base_pay)
         hourly_rate = daily_rate / 8
-        multiplier = 1.5 
+        multiplier = 1.25 
         
         # Calculating the final amount
         self.total_pay = flt(self.overtime_hours) * hourly_rate * multiplier
